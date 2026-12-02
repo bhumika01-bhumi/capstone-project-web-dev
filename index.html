@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Foodie</h2>
+
+        <ul>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#restaurants">Restaurants</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#app">App</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <button class="login" onclick="login()">Login</button>
+            <button onclick="signup()">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Delicious food,<br> delivered to you</h1>
+
+        <p>
+            Order from your favorite restaurants and
+            get your meal delivered fast, fresh, and hot.
+            Discover the best food in your city with Foodie!
+        </p>
+
+        <button onclick="orderNow()">Order Now</button>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
+        alt="Delicious food">
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="search">
+    <input type="text" id="location" placeholder="Enter your location">
+
+    <select id="category">
+        <option value="all">All Categories</option>
+        <option value="pizza">Pizza</option>
+        <option value="burger">Burger</option>
+        <option value="sushi">Sushi</option>
+        <option value="indian">Indian</option>
+        <option value="chinese">Chinese</option>
+        <option value="dessert">Dessert</option>
+    </select>
+
+    <button onclick="searchFood()">Search</button>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+    <h2>Browse by Category</h2>
+
+    <div class="category-list">
+        <div class="category-card" onclick="selectCategory('pizza')">🍕<p>Pizza</p></div>
+        <div class="category-card" onclick="selectCategory('burger')">🍔<p>Burger</p></div>
+        <div class="category-card" onclick="selectCategory('sushi')">🍣<p>Sushi</p></div>
+        <div class="category-card" onclick="selectCategory('indian')">🍛<p>Indian</p></div>
+        <div class="category-card" onclick="selectCategory('chinese')">🥡<p>Chinese</p></div>
+        <div class="category-card" onclick="selectCategory('dessert')">🧁<p>Dessert</p></div>
+    </div>
+</section>
+
+<!-- Restaurants -->
+<section class="restaurants" id="restaurants">
+    <h2>Featured Restaurants</h2>
+
+    <div class="restaurant-list">
+
+        <div class="restaurant-card" data-category="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+            <h3>Pizza Palace</h3>
+            <p>Pizza, Italian</p>
+            <span>⭐ 4.8</span>
+        </div>
+
+        <div class="restaurant-card" data-category="burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+            <h3>Burger Hub</h3>
+            <p>Burgers, Fast Food</p>
+            <span>⭐ 4.6</span>
+        </div>
+
+        <div class="restaurant-card" data-category="sushi">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500">
+            <h3>Sushi World</h3>
+            <p>Sushi, Japanese</p>
+            <span>⭐ 4.7</span>
+        </div>
+
+        <div class="restaurant-card" data-category="indian">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500">
+            <h3>Spice Route</h3>
+            <p>Indian, Curry</p>
+            <span>⭐ 4.9</span>
+        </div>
+
+    </div>
+    <p id="noResults" style="display:none;">No restaurants found.</p>
+</section>
+
+<!-- Offers -->
+<section class="offers" id="offers">
+    <h2>Promo Offers</h2>
+
+    <div class="offer-list">
+        <div class="offer-card">🎉 Get 30% OFF on your first order!</div>
+        <div class="offer-card">🚚 Free delivery on orders above $20</div>
+        <div class="offer-card">🍔 Buy 1 Get 1 Free on Burgers every Friday</div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+    <h2>What Our Customers Say</h2>
+
+    <div class="review-list">
+        <div class="review-card">
+            <h3>👩🏻 Sarah M.</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>Foodie makes ordering food so easy and quick!</p>
+        </div>
+
+        <div class="review-card">
+            <h3>👨🏻 James L.</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>Great selection of restaurants and amazing offers.</p>
+        </div>
+
+        <div class="review-card">
+            <h3>👩🏻 Priya S.</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>The app is super user-friendly and the customer support is fantastic.</p>
+        </div>
+    </div>
+</section>
+
+<!-- App Section -->
+<section class="app-section" id="app">
+    <h2>Get Foodie on Your Phone!</h2>
+    <p>Order delicious food anytime, anywhere.</p>
+    <button onclick="downloadApp()">Download App</button>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h2>Foodie</h2>
+    <p>Delicious food delivered to your doorstep.</p>
+    <p>© 2026 Foodie. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
